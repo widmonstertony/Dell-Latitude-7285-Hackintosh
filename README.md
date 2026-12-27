@@ -1,6 +1,6 @@
 # Dell Latitude 7285 · macOS Tahoe 26
 
-本项目面向 Dell Latitude 7285 二合一电脑，使用 OpenCore 1.0.8 x64 引导已有的 Tahoe 完整安装盘。目标是先进入安装界面。已通过静态检查，尚未验证实机启动、睡眠、无线、触控或图形加速。Dell 机型不在苹果官方支持范围内。
+本分支用于排查 F12 选择 U 盘后、菜单出现前的黑屏。OpenCore 1.0.8 DEBUG 使用固件文字输出，关闭自动倒计时，不切换屏幕分辨率。已通过 ocvalidate，在 QEMU / OVMF 中能显示文字菜单。实机进入安装器和 Wi-Fi 联网均待验证。
 
 ## 硬件与适配范围
 
@@ -16,9 +16,11 @@
 | 声音 | ALC225，Tahoe 移除了 AppleHDA，当前不提供模拟音频驱动 |
 | 平台 | MacBookPro16,2，Dell 使用 Custom SMBIOS，保留 SIP 和签名磁盘镜像检查 |
 
-## OpenCanopy 与无线网络
+## 文字菜单与无线网络
 
-默认菜单使用 [OpenCanopy](https://github.com/acidanthera/OpenCorePkg) 和 [GoldenGate 资源](https://github.com/acidanthera/OcBinaryData/tree/c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources)。专属湖景壁纸包含 Dell 标识及 Latitude 7285 型号，已封装为 1440 × 960 和 2880 × 1920 两个尺寸，存放在 EFI/OC/Resources/Image/Acidanthera/GoldenGate/Background.icns。若图形菜单无法显示，可将填好平台信息的 Text-picker.plist 改名为 config.plist 放进 EFI/OC。
+启动时会先输出调试信息，随后停在 OpenCore Boot Menu。用方向键选择 Install macOS Tahoe，按回车。若始终黑屏，尝试绕过扩展坞，并在回到 Windows 后检查 U 盘 EFI 分区根目录中的日志。请勿公开原始日志。
+
+本分支保留 Dell 湖景壁纸资源，未加载 OpenCanopy。图形菜单见 [main 分支](https://github.com/widmonstertony/Dell-Latitude-7285-Hackintosh/tree/main/EFI)。Text-picker.plist 与本分支默认配置相同。HD615-test.plist 来自主分支，使用图形菜单，请勿在排查菜单黑屏时使用。
 
 默认启用 Tahoe 版 ForbiddenItlwm，PCI ID 8086:24FD，路径为 PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)。使用 -itlawdloff 只启用普通无线网络。进入安装器后从系统 Wi-Fi 菜单选网络，无需额外连接工具。搜网、连接以及安装环境的网络可用性仍需实机验证。未包含网络名称或密码。参见[驱动参数说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.8.0-alpha.2/docs/BOOT-FLAGS.md)。
 
