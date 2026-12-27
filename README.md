@@ -16,6 +16,12 @@
 | 声音 | ALC225，Tahoe 移除了 AppleHDA，当前不提供模拟音频驱动 |
 | 平台 | MacBookPro16,2，Dell 使用 Custom SMBIOS，保留 SIP 和签名磁盘镜像检查 |
 
+## OpenCanopy 与无线网络
+
+默认菜单使用 [OpenCanopy](https://github.com/acidanthera/OpenCorePkg) 和 [GoldenGate 资源](https://github.com/acidanthera/OcBinaryData/tree/c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources)。专属湖景壁纸包含 Dell 标识及 Latitude 7285 型号，已封装为 1440 × 960 和 2880 × 1920 两个尺寸，存放在 EFI/OC/Resources/Image/Acidanthera/GoldenGate/Background.icns。若图形菜单无法显示，可将填好平台信息的 Text-picker.plist 改名为 config.plist 放进 EFI/OC。
+
+默认启用 Tahoe 版 ForbiddenItlwm，PCI ID 8086:24FD，路径为 PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)。使用 -itlawdloff 只启用普通无线网络。进入安装器后从系统 Wi-Fi 菜单选网络，无需额外连接工具。搜网、连接以及安装环境的网络可用性仍需实机验证。未包含网络名称或密码。参见[驱动参数说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.8.0-alpha.2/docs/BOOT-FLAGS.md)。
+
 ## 使用前
 
 1. 本仓库不含 macOS。准备好已有的 Tahoe 安装 U 盘，保留原安装分区。只在 USB 的 EFI 系统分区上操作，勿改 Windows 启动分区。
