@@ -45,3 +45,10 @@
 - [Tahoe 兼容性说明](https://github.com/dortania/OpenCore-Install-Guide/blob/master/extras/tahoe.md) · [Kaby Lake 笔记本配置指南](https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/kaby-lake.html) · [Apple 支持的机型](https://support.apple.com/en-us/122867)
 
 第三方组件版权和许可归各自项目。仓库不包含安装镜像、主板原始 ACPI、个人序列号或启动日志。
+
+
+## Software license
+
+Original configuration, scripts and documentation by widmonstertony may be used, modified and distributed commercially under the [MIT License](LICENSE). Keep the copyright and permission notice in all copies or substantial portions of the software.
+
+Third-party material, including bootloaders, kexts, firmware, drivers, binaries, patches and artwork, remains under its own terms. Keep all upstream notices.
